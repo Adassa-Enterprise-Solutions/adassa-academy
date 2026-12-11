@@ -1,7 +1,7 @@
 # Company Information
 company_name: Adassa Academy
 copyright: D P Bennett & Associates Ltd.
-domain_name: adassa.adassa.com.jm
+domain_name: adassa.com.jm
 address_line: Kingston
 country: Jamaica
 company_email: mail@adassa.com.jm
@@ -25,6 +25,16 @@ disqus_shortname: adassa_academy
 # Build settings
 markdown: kramdown
 
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle/
+  - vendor/cache/
+  - vendor/gems/
+  - vendor/ruby/
+  - docs
+
 plugins:
   - jekyll-feed
   - jekyll-sitemap
@@ -35,4 +45,4 @@ plugins:
 jekyll_admin:
   hidden_links:
     - configuration
-  homepage: "pages"  
+  homepage: "pages"

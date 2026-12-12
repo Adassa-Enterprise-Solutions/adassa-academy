@@ -1,4 +1,32 @@
+# NetBeans
 /nbproject/private/
 /_site/nbproject/private/
+
+# Jekyll generated output
 /_site/
-/Gemfile.lock
+
+# Node.js dependencies
+/node_modules/
+
+# Local environment variables and secrets
+.env
+.env.*
+!.env.example
+!.envrc
+
+# Firebase service-account credentials
+**/*service-account*.json
+**/*serviceAccount*.json
+
+# Firebase local state and emulator data
+.firebase/
+firebase-emulator-data/
+.runtimeconfig.json
+
+# Firebase debug logs
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+firestore-debug.*.log
+ui-debug.log
+ui-debug.*.log

@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "dev": "adassa-academy-dev",
+    "prod": "adassa-academy-prod"
+  }
+}

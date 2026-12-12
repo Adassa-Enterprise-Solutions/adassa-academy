@@ -17,6 +17,7 @@ gem "wdm", "~> 0.1.1", :platforms => [:mingw, :x64_mingw, :mswin]
 # This is the default theme for new Jekyll sites. You may change this to anything you like.
 gem "minima", "~> 2.5"
 gem "jekyll", "~> 3.1"
+gem "bigdecimal", "~> 3.1.8"
 gem "webrick", "~> 1.8"
 gem 'jekyll-sitemap'
 gem 'jekyll-seo-tag'

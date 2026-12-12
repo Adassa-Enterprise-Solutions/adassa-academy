@@ -126,3 +126,45 @@ The following files remain eligible for version control:
 
 Review staged files before every commit to ensure that credentials
 and local secrets are not included.
+
+## 9. Firebase CLI development tooling
+
+Firebase CLI is installed as a project-level development dependency.
+
+The repository currently pins Firebase CLI to version 15.37.0
+in package.json. The package-lock.json file records the resolved
+dependency tree and must be committed alongside package.json.
+
+Use the project-local CLI through npm:
+
+- Display the installed version: npx firebase --version
+- Select development: npx firebase use dev
+- Select production: npx firebase use prod
+
+Run npm ci after cloning the repository or when restoring the
+dependencies recorded in package-lock.json.
+
+### Dependency security status
+
+As of 12 December 2026, npm audit reports 15 vulnerabilities
+in the Firebase CLI development dependency tree:
+
+- 14 moderate vulnerabilities
+- 1 high-severity vulnerability
+
+The high-severity finding affects the installed tar@7.5.24
+dependency. The moderate findings affect transitive dependencies.
+
+Running npm audit fix did not resolve the findings. Firebase CLI
+15.39.0 was evaluated as a candidate but was not adopted. Both
+15.37.0 and 15.39.0 declare the same direct tar dependency range.
+
+Do not use npm audit fix --force or force incompatible dependency
+overrides as an automatic workaround.
+
+Reassess the dependency tree when evaluating future Firebase CLI
+updates. Run npm audit and the Academy test suite after dependency
+changes.
+
+These findings concern development tooling and do not establish
+that the Academy application itself has the reported vulnerabilities.

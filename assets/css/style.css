@@ -568,6 +568,14 @@ footer .bi-youtube {
 
 /* Featured */
 
+.introduction .featured {
+    height: 200px;
+}
+
+.recent-post-title {
+    color: steelblue;
+}
+
 .introduction .featured-main-line {
     font-weight: 600;
     color: var(--theme-text);
@@ -633,6 +641,15 @@ footer .bi-youtube {
 }
 
 /* Courses */
+
+.featured-courses-heading {
+    font-weight: bold;
+    color: darkgray;
+}
+
+.course-title-link {
+    color: black;
+}
 
 .courses {
     display: flex;

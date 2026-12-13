@@ -10,6 +10,11 @@
     "node": ">=22"
   },
   "devDependencies": {
-    "firebase-tools": "15.37.0"
+    "firebase-tools": "15.39.0"
+  },
+  "overrides": {
+    "firebase-tools": {
+      "tar": "^8.1.8"
+    }
   }
 }

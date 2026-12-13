@@ -129,42 +129,52 @@ and local secrets are not included.
 
 ## 9. Firebase CLI development tooling
 
-Firebase CLI is installed as a project-level development dependency.
-
-The repository currently pins Firebase CLI to version 15.37.0
-in package.json. The package-lock.json file records the resolved
-dependency tree and must be committed alongside package.json.
+Firebase CLI is installed as a project-level development dependency
+and is pinned to version 15.39.0 in package.json. The package-lock.json
+file records the resolved dependency tree and must be committed
+alongside package.json.
 
 Use the project-local CLI through npm:
 
-- Display the installed version: npx firebase --version
-- Select development: npx firebase use dev
-- Select production: npx firebase use prod
+- Display the installed version: `npx firebase --version`
+- Select development: `npx firebase use dev`
+- Select production: `npx firebase use prod`
 
-Run npm ci after cloning the repository or when restoring the
+Run `npm ci` after cloning the repository or when restoring the
 dependencies recorded in package-lock.json.
 
 ### Dependency security status
 
-As of 12 December 2026, npm audit reports 15 vulnerabilities
-in the Firebase CLI development dependency tree:
+As of 13 December 2026, the current dependency audit reports
+14 moderate vulnerabilities, with no high or critical findings.
+These findings are in the development dependency tree.
 
-- 14 moderate vulnerabilities
-- 1 high-severity vulnerability
+The production dependency audit (`npm audit --omit=dev`) reports
+zero vulnerabilities. The development-tool findings do not establish
+that the deployed Academy application has the reported vulnerabilities.
 
-The high-severity finding affects the installed tar@7.5.24
-dependency. The moderate findings affect transitive dependencies.
+#### Tar compatibility override
 
-Running npm audit fix did not resolve the findings. Firebase CLI
-15.39.0 was evaluated as a candidate but was not adopted. Both
-15.37.0 and 15.39.0 declare the same direct tar dependency range.
+The Firebase CLI dependency tree includes a scoped Tar override
+in package.json:
 
-Do not use npm audit fix --force or force incompatible dependency
-overrides as an automatic workaround.
+`firebase-tools` -> `tar: ^8.1.8`
 
-Reassess the dependency tree when evaluating future Firebase CLI
-updates. Run npm audit and the Academy test suite after dependency
-changes.
+The installed and locked Tar version is 8.1.8. This override was
+introduced because the Tar 7.x dependency range declared by Firebase
+CLI did not provide a newer patched release addressing the reported
+high-severity finding.
 
-These findings concern development tooling and do not establish
-that the Academy application itself has the reported vulnerabilities.
+Basic archive creation and extraction compatibility checks and
+Firebase CLI startup were successful. However, a real Firebase
+App Hosting deployment has not been performed. The override must
+therefore be treated as provisional until that deployment path
+can be tested.
+
+Do not use `npm audit fix --force` or introduce unrelated,
+incompatible dependency overrides as an automatic workaround.
+
+After dependency changes, review the dependency tree and audit
+results, run the Academy test suite, and verify the production
+Jekyll build. Reassess the Tar override when testing Firebase
+deployment functionality or upgrading Firebase CLI.

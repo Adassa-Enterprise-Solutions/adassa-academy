@@ -12,7 +12,11 @@ The development environment is standardised around:
 | Ruby | 3.4.13 |
 | Bundler | 4.0.23 |
 | Jekyll | 3.10.0 |
-| Dependency management | Bundler with committed Gemfile.lock |
+| Node.js | 22 or later |
+| npm | Version supplied with Node.js |
+| Firebase CLI | 15.39.0 (project-local development dependency) |
+| Dependency management | Bundler and npm with committed lockfiles |
+| JavaScript tests | Node.js built-in test runner |
 | CI/CD | GitHub Actions |
 | CI runner | Ubuntu 24.04 |
 
@@ -23,6 +27,10 @@ records the resolved dependency versions.
 ## 2. Prerequisites
 
 The recommended development environment is Ubuntu 24.04.
+
+Install Node.js 22 or later and npm. The project uses the Node.js built-in
+test runner and a locally installed Firebase CLI. A global Firebase CLI
+installation is not required.
 
 Install the system packages required to build Ruby and native gems:
 
@@ -159,8 +167,30 @@ bundle _4.0.23_ check
 Do not delete `Gemfile.lock` or exclude it from version control.
 The lockfile ensures developers and CI use consistent dependency versions.
 
-When intentionally changing dependencies, update the Gemfile and run
+When intentionally changing Ruby dependencies, update the Gemfile and run
 Bundler to regenerate the lockfile. Review and commit both files together.
+
+Install the JavaScript development dependencies from the committed lockfile:
+
+```bash
+npm ci
+```
+
+Run the JavaScript test suite:
+
+```bash
+npm test
+```
+
+The Firebase CLI is installed as a project development dependency. Verify
+its version using:
+
+```bash
+npx firebase --version
+```
+
+Expected version: 15.39.0. Use the project-local CLI through `npx` rather
+than relying on a globally installed version.
 
 ## 7. Build the website
 
@@ -192,11 +222,26 @@ Stop the server with Ctrl+C.
 
 ## 9. GitHub Actions
 
-The GitHub Actions workflow is located at:
+The repository uses two GitHub Actions workflows.
+
+### Validation workflow
+
+`.github/workflows/validate.yml`
+
+This workflow runs on every branch push and on pull requests targeting
+`main`. It:
+
+1. Checks out the repository.
+2. Sets up Node.js 22 and Ruby using `.ruby-version`.
+3. Installs JavaScript dependencies using `npm ci`.
+4. Runs the JavaScript test suite using `npm test`.
+5. Builds the Jekyll website in the production environment.
+
+### GitHub Pages deployment workflow
 
 `.github/workflows/jekyll.yml`
 
-The workflow:
+This workflow:
 
 1. Checks out the repository.
 2. Configures Ruby using `.ruby-version`.
@@ -205,10 +250,9 @@ The workflow:
 5. Uploads the generated GitHub Pages artifact.
 6. Deploys the artifact to GitHub Pages.
 
-The workflow uses Ubuntu 24.04.
-
-Production deployment is triggered by pushes to `main`.
-A workflow can also be started manually from the GitHub Actions interface.
+Both workflows use Ubuntu 24.04. Production deployment is restricted to
+pushes to `main`; the deployment workflow can also be started manually
+from the GitHub Actions interface.
 
 ## 10. Development verification checklist
 
@@ -218,6 +262,10 @@ Before committing changes that affect the build environment, run:
 ruby --version
 bundle _4.0.23_ --version
 bundle _4.0.23_ check
+node --version
+npm --version
+npm test
+npx firebase --version
 bundle _4.0.23_ exec jekyll build
 git diff --check
 ```

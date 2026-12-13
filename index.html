@@ -16,13 +16,13 @@ description: This is the Adassa Academy website that features educational conten
             <a href="/contact" class="btn">Contact Us</a>
 
         </div>
-        <div class="featured" style="height: 200px;">
+        <div class="featured">
             <div class="centred">                    
                 <h2>Recent Post</h2>                    
 
                 {% for post in site.posts limit:1 %}
                 <a href="{{ post.url }}">
-                    <h3 style="color: steelblue;">
+                    <h3 class="recent-post-title">
                         {{ post.title }}
                     </h3>
                 </a>
@@ -35,8 +35,7 @@ description: This is the Adassa Academy website that features educational conten
 
 <section id="featured-courses">
     <div class="centred">
-        <h2 class="mt-5" 
-            style="font-weight: bold;color: darkgray;">
+        <h2 class="mt-5 featured-courses-heading">
             Featured Courses
         </h2> 
     </div>
@@ -45,7 +44,7 @@ description: This is the Adassa Academy website that features educational conten
         <div class="centred">
 
             <h2 class="title">
-                <a href="{{course.link}}" style="color: black;">
+                <a href="{{course.link}}" class="course-title-link">
                     {{course.name}}
                 </a>            
             </h2>
